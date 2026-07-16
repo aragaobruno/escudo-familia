@@ -1,0 +1,16 @@
+# Arquivos de instruções/briefing do agente
+BRIEF_ANTIGRAVITY_A.md
+PATCH_LOOP_TREINO.md
+PROMPT_PUBLICACAO_GITHUB.md
+walkthrough.md
+
+# Sistema & Temporários
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# Dependências (caso aplicável)
+node_modules/
+dist/
+build/

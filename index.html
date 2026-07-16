@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <title>Escudo Família — Protocolo Familiar Anti-Golpe</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+
+  <style>
+    /* VARIABLES & TOKENS */
+    :root {
+      --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --bg-color: #f8fafc;
+      --text-color: #0f172a;
+      --text-muted: #475569;
+      --primary-color: #1e3a8a; /* Deep secure blue */
+      --primary-hover: #172554;
+      --accent-color: #15803d; /* Success green */
+      --accent-light: #dcfce7;
+      --danger-color: #b91c1c; /* Alert red */
+      --danger-light: #fee2e2;
+      --border-color: #cbd5e1;
+      --card-bg: #ffffff;
+      
+      /* Accessibility & Touch Targets */
+      --font-size-base: 18px;
+      --touch-target: 48px;
+      --spacing-macro: 2rem;
+    }
+
+    /* BASE STYLES */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      font-size: var(--font-size-base);
+      line-height: 1.6;
+      color: var(--text-color);
+      background-color: var(--bg-color);
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 3rem;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem;
+    }
+
+    h1, h2, h3 {
+      font-weight: 800;
+      color: var(--primary-color);
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 2rem;
+      max-width: 60ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* DOUBLE-BEZEL / NESTED CONTAINER (Premium look) */
+    .outer-shell {
+      background-color: #e2e8f0;
+      border: 1px solid var(--border-color);
+      padding: 0.5rem;
+      border-radius: 1.5rem; /* 24px */
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      margin-bottom: var(--spacing-macro);
+    }
+
+    .inner-core {
+      background-color: var(--card-bg);
+      border-radius: calc(1.5rem - 0.5rem); /* 16px */
+      padding: 1.5rem;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8);
+    }
+
+    /* TABS NAVIGATION */
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      background-color: #f1f5f9;
+      padding: 0.35rem;
+      border-radius: 9999px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .tab-btn {
+      flex: 1;
+      font-family: var(--font-family);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.75rem 0.5rem;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 9999px;
+      cursor: pointer;
+      min-height: var(--touch-target);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary-color);
+    }
+
+    .tab-btn.active {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      box-shadow: 0 4px 6px -1px rgba(30, 58, 138, 0.2);
+    }
+
+    /* FORM STYLES */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-color);
+    }
+
+    .microcopy {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      line-height: 1.4;
+    }
+
+    .form-input {
+      width: 100%;
+      min-height: var(--touch-target);
+      padding: 0.75rem;
+      font-family: var(--font-family);
+      font-size: 1.1rem;
+      color: var(--text-color);
+      background-color: var(--bg-color);
+      border: 2px solid var(--border-color);
+      border-radius: 0.5rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+
+    .contacts-grid {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .contact-item {
+      background-color: #f8fafc;
+      border: 1px dashed var(--border-color);
+      padding: 1rem;
+      border-radius: 0.75rem;
+    }
+
+    .contact-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 480px) {
+      .contact-inputs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: var(--touch-target);
+      padding: 0.85rem 1.5rem;
+      font-family: var(--font-family);
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 9999px; /* Pill */
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: #f1f5f9;
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background-color: #e2e8f0;
+    }
+
+    .btn-danger {
+      background-color: transparent;
+      color: var(--danger-color);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      border: 1px transparent;
+    }
+
+    .btn-danger:hover {
+      text-decoration: underline;
+    }
+
+    /* DYNAMIC FEEDBACK */
+    .toast {
+      display: none;
+      background-color: var(--accent-light);
+      color: var(--accent-color);
+      border: 1px solid #bbf7d0;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      text-align: center;
+      font-weight: 700;
+      margin-top: 1rem;
+    }
+
+    /* TELA 2 — PHYSICAL CARD */
+    .card-preview-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* The actual printable card container */
+    .printable-card-wrapper {
+      width: 100%;
+      max-width: 500px;
+      background-color: #0f172a; /* Sleek dark background for physical contrast */
+      padding: 6px;
+      border-radius: 1.25rem;
+      margin: 1.5rem 0;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+    }
+
+    .printable-card {
+      background-color: #ffffff;
+      color: #0f172a;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border: 2px solid #000000;
+      font-family: var(--font-family);
+    }
+
+    .card-header {
+      border-bottom: 3px solid var(--danger-color);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .card-header h2 {
+      color: var(--danger-color);
+      font-size: 1.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .card-rule-steps {
+      margin-bottom: 1.25rem;
+    }
+
+    .card-rule-title {
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--primary-color);
+      margin-bottom: 0.75rem;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    .card-step {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      font-weight: 900;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.95rem;
+    }
+
+    .step-text {
+      font-size: 0.95rem;
+      line-height: 1.35;
+    }
+
+    .step-text strong {
+      color: var(--primary-color);
+    }
+
+    .card-contacts-section {
+      border-top: 1px solid var(--border-color);
+      padding-top: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-section-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .card-contacts-list {
+      list-style: none;
+    }
+
+    .card-contact-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.25rem 0;
+      font-size: 1.05rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .card-contact-row:last-child {
+      border-bottom: none;
+    }
+
+    .card-contact-name {
+      font-weight: 700;
+    }
+
+    .card-contact-phone {
+      font-family: monospace;
+      font-weight: 600;
+    }
+
+    .card-codeword-section {
+      background-color: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .card-footer {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.3;
+      border-top: 1px solid var(--border-color);
+      padding-top: 0.75rem;
+      font-style: italic;
+    }
+
+    .card-options {
+      width: 100%;
+      max-width: 500px;
+      margin-bottom: 1.5rem;
+      background-color: #f1f5f9;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+
+    .checkbox-group input {
+      width: 22px;
+      height: 22px;
+      margin-top: 0.15rem;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checkbox-label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    /* TELA 3 — QUIZ */
+    .quiz-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .quiz-progress {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .quiz-question {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary-color);
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+    }
+
+    .quiz-context {
+      font-size: 1.05rem;
+      background-color: #f1f5f9;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      border-left: 4px solid var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .quiz-option-btn {
+      text-align: left;
+      font-family: var(--font-family);
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 1rem;
+      background-color: #ffffff;
+      border: 2px solid var(--border-color);
+      border-radius: 0.75rem;
+      cursor: pointer;
+      min-height: var(--touch-target);
+      transition: all 0.2s ease;
+      width: 100%;
+      line-height: 1.4;
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      border-color: var(--primary-color);
+      background-color: #f8fafc;
+    }
+
+    .quiz-option-btn:disabled {
+      cursor: default;
+    }
+
+    /* Feedback visual colors */
+    .quiz-option-btn.correct {
+      border-color: var(--accent-color);
+      background-color: var(--accent-light);
+      color: #064e3b;
+    }
+
+    .quiz-option-btn.incorrect {
+      border-color: var(--danger-color);
+      background-color: var(--danger-light);
+      color: #7f1d1d;
+    }
+
+    .quiz-feedback-box {
+      margin-top: 1rem;
+      padding: 1.25rem;
+      border-radius: 0.75rem;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    .quiz-feedback-box.correct-fb {
+      background-color: var(--accent-light);
+      border: 1px solid #bbf7d0;
+      color: #064e3b;
+    }
+
+    .quiz-feedback-box.incorrect-fb {
+      background-color: var(--danger-light);
+      border: 1px solid #fecaca;
+      color: #7f1d1d;
+    }
+
+    .quiz-feedback-title {
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* SCREEN VISIBILITY */
+    .app-screen {
+      display: none;
+    }
+
+    .app-screen.active {
+      display: block;
+    }
+
+    /* PRINT STYLES */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #screen-card, #screen-card * {
+        visibility: visible;
+      }
+      #screen-card {
+        display: block !important;
+      }
+      .printable-card-wrapper {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .printable-card {
+        border: 2px solid #000000 !important;
+      }
+      #screen-card .card-options, 
+      #screen-card .btn, 
+      #screen-card .microcopy {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Escudo Família</h1>
+      <p class="subtitle">Configure um protocolo simples de 5 minutos e proteja sua família contra golpes de voz clonada e Pix urgente.</p>
+      
+      <nav class="nav-tabs" aria-label="Navegação Principal">
+        <button class="tab-btn active" onclick="switchTab('screen-protocol')" id="tab-protocol">1. Configurar</button>
+        <button class="tab-btn" onclick="switchTab('screen-card')" id="tab-card">2. Ver Cartão</button>
+        <button class="tab-btn" onclick="switchTab('screen-train')" id="tab-train">3. Treinar Reflexo</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- TELA 1: MEU PROTOCOLO -->
+      <section id="screen-protocol" class="app-screen active">
+          <div id="training-reminder" style="display: none; background-color: #fef9c3; border: 1px solid #fde047; color: #713f12; padding: 1rem 1.25rem; border-radius: 0.75rem; margin-bottom: 1.5rem; font-weight: 600; line-height: 1.4;">
+            <span id="training-reminder-text"></span>
+            <button onclick="switchTab('screen-train')" style="display: block; margin-top: 0.75rem; background: var(--primary-color); color: #fff; border: none; padding: 0.6rem 1rem; border-radius: 9999px; font-weight: 700; cursor: pointer; min-height: 44px;">Treinar agora (2 minutos)</button>
+          </div>
+        <div class="outer-shell">
+          <div class="inner-core">
+            <h2 style="margin-bottom: 1rem; font-size: 1.4rem;">1. Palavra-Código Secreta</h2>
+            <div class="form-group">
+              <label for="input-codeword">Palavra-Código da Família</label>
+              <p class="microcopy">Uma palavra secreta que apenas sua família conhece. Se alguém ligar pedindo dinheiro, pergunte esta palavra. Golpistas não sabem. Evite nomes de pets ou datas óbvias.</p>
+              <input type="text" id="input-codeword" class="form-input" placeholder="Ex: MelanciaAzul">
+            </div>
+            
+            <h2 style="margin-top: 2rem; margin-bottom: 1rem; font-size: 1.4rem;">2. Pergunta de Backup (Opcional)</h2>
+            <div class="form-group">
+              <label for="input-question">Pergunta de Segurança</label>
+              <p class="microcopy">Uma pergunta cujo golpista não possa descobrir pesquisando nas redes sociais.</p>
+              <input type="text" id="input-question" class="form-input" placeholder="Ex: Qual era a cor do primeiro carro do vovô?">
+            </div>
+            <div class="form-group">
+              <label for="input-answer">Resposta Esperada</label>
+              <input type="text" id="input-answer" class="form-input" placeholder="Ex: Amarelo">
+            </div>
+            
+            <h2 style="margin-top: 2rem; margin-bottom: 1rem; font-size: 1.4rem;">3. Contatos de Confirmação (Até 3)</h2>
+            <p class="microcopy">Adicione os números de telefone de familiares de confiança. Se alguém ligar pedindo dinheiro urgente, desligue e ligue de volta para um destes contatos cadastrados abaixo.</p>
+            
+            <div class="contacts-grid">
+              <div class="contact-item">
+                <div class="contact-title">Contato de Confirmação 1</div>
+                <div class="contact-inputs">
+                  <input type="text" id="contact-name-1" class="form-input" placeholder="Nome (Ex: Maria)">
+                  <input type="tel" id="contact-phone-1" class="form-input" placeholder="Telefone com DDD">
+                </div>
+              </div>
+              
+              <div class="contact-item">
+                <div class="contact-title">Contato de Confirmação 2 (Opcional)</div>
+                <div class="contact-inputs">
+                  <input type="text" id="contact-name-2" class="form-input" placeholder="Nome">
+                  <input type="tel" id="contact-phone-2" class="form-input" placeholder="Telefone com DDD">
+                </div>
+              </div>
+              
+              <div class="contact-item">
+                <div class="contact-title">Contato de Confirmação 3 (Opcional)</div>
+                <div class="contact-inputs">
+                  <input type="text" id="contact-name-3" class="form-input" placeholder="Nome">
+                  <input type="tel" id="contact-phone-3" class="form-input" placeholder="Telefone com DDD">
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 2rem;">
+              <button class="btn btn-primary" onclick="saveProtocol()">Salvar meu protocolo</button>
+              <div id="save-toast" class="toast">✓ Protocolo salvo com sucesso neste aparelho!</div>
+              <div id="clear-toast" class="toast" style="background-color: var(--danger-light); color: var(--danger-color); border-color: #fecaca;">✓ Todas as configurações foram apagadas deste aparelho.</div>
+            </div>
+
+            <!-- FUTURO: botão de denúncia alimenta base aberta (Projeto B) -->
+            
+            <div style="text-align: center;">
+              <button class="btn btn-danger" onclick="clearProtocol()">Apagar tudo deste aparelho</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TELA 2: MEU CARTÃO -->
+      <section id="screen-card" class="app-screen">
+        <div class="card-preview-area">
+          <p class="microcopy" style="text-align: center; max-width: 500px;">Este é o cartão de emergência da sua família. Mantenha-o visível perto do telefone ou salve em PDF/imprima para levar na carteira.</p>
+
+          <div class="card-options">
+            <label class="checkbox-group">
+              <input type="checkbox" id="check-print-codeword" onchange="toggleCodewordVisibility()">
+              <span class="checkbox-label">
+                <strong>Imprimir a palavra-código no cartão?</strong><br>
+                <span style="font-weight: normal; color: var(--text-muted); font-size: 0.85rem;">Se o cartão for perdido, a palavra vaza. Recomendamos NÃO imprimir e apenas memorizar.</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="printable-card-wrapper" id="card-wrapper">
+            <div class="printable-card">
+              <div class="card-header">
+                <h2>PARE. Antes de pagar, confirme.</h2>
+              </div>
+              
+              <div class="card-rule-steps">
+                <div class="card-rule-title">Regra das duas confirmações</div>
+                
+                <div class="card-step">
+                  <div class="step-num">1</div>
+                  <div class="step-text"><strong>DESLIGUE IMEDIATAMENTE.</strong> Parente de verdade ou seu banco nunca se ofenderão por você desligar para verificar.</div>
+                </div>
+                
+                <div class="card-step">
+                  <div class="step-num">2</div>
+                  <div class="step-text"><strong>PERGUNTE A PALAVRA-CÓDIGO.</strong> Não faça transferências se a pessoa do outro lado não souber a palavra secreta da família.</div>
+                </div>
+                
+                <div class="card-step">
+                  <div class="step-num">3</div>
+                  <div class="step-text"><strong>LIGUE VOCÊ MESMO</strong> de volta para um dos telefones de confirmação anotados abaixo. Nunca retorne para o número que te ligou.</div>
+                </div>
+              </div>
+
+              <div class="card-codeword-section" id="card-codeword-display">
+                Palavra-Código: <span style="color: var(--text-muted); font-style: italic;">[OCULTA por segurança]</span>
+              </div>
+
+              <div class="card-contacts-section" id="card-contacts-section">
+                <div class="card-section-title">Contatos de Confirmação</div>
+                <ul class="card-contacts-list" id="card-contacts-list">
+                  <!-- Dynamic contacts -->
+                </ul>
+              </div>
+
+              <div class="card-footer">
+                Banco, governo e parente de verdade NUNCA têm pressa para você pagar. Pressa é o sinal mais claro de golpe.
+              </div>
+            </div>
+          </div>
+
+          <div style="width: 100%; max-width: 500px;">
+            <button class="btn btn-primary" onclick="window.print()">Imprimir / Salvar em PDF</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TELA 3: TREINAR -->
+      <section id="screen-train" class="app-screen">
+        <div class="outer-shell">
+          <div class="inner-core">
+            <div id="quiz-intro">
+              <h2 style="margin-bottom: 1rem; font-size: 1.5rem; text-align: center;">Simulador de Golpes</h2>
+              <p style="margin-bottom: 1.5rem; text-align: center;">Treine seu reflexo para identificar golpes comuns no Brasil e pratique a regra de desligar e confirmar antes de qualquer PIX.</p>
+              <button class="btn btn-primary" onclick="startQuiz()">Começar Treinamento</button>
+            </div>
+
+            <div id="quiz-play" style="display: none;" class="quiz-container">
+              <div class="quiz-progress" id="quiz-progress">Cenário 1 de 5</div>
+              <div class="quiz-question" id="quiz-question">Pergunta do cenário...</div>
+              <div class="quiz-context" id="quiz-context">Contexto da situação...</div>
+              
+              <div class="quiz-options" id="quiz-options">
+                <!-- Buttons will be generated dynamically -->
+              </div>
+
+              <div id="quiz-feedback" style="display: none;" class="quiz-feedback-box">
+                <div class="quiz-feedback-title" id="quiz-feedback-title">Correto!</div>
+                <p id="quiz-feedback-text">Feedback explicativo...</p>
+                <button class="btn btn-primary" id="btn-next-scenario" style="margin-top: 1rem;" onclick="nextScenario()">Próximo Cenário</button>
+              </div>
+            </div>
+
+            <div id="quiz-result" style="display: none; text-align: center;">
+              <h2 style="margin-bottom: 1rem; color: var(--accent-color);">✓ Treinamento Concluído!</h2>
+              <p style="margin-bottom: 1.5rem;">Parabéns! Você concluiu o simulador. Lembre-se sempre de que golpistas usam de pressa, medo e urgência para fazer você agir sem pensar.</p>
+              <p id="training-badge" style="font-weight: 700; color: var(--accent-color); margin-bottom: 1.5rem;"></p>
+              <div style="background-color: #f1f5f9; padding: 1rem; border-radius: 0.5rem; margin-bottom: 2rem; text-align: left;">
+                <strong style="display: block; margin-bottom: 0.5rem; color: var(--primary-color);">Resumo dos Bons Hábitos:</strong>
+                <ul style="padding-left: 1.25rem;">
+                  <li style="margin-bottom: 0.25rem;">Desligar na hora e confirmar ligando de volta por conta própria.</li>
+                  <li style="margin-bottom: 0.25rem;">Banco nunca pede transferências de segurança ou PIX preventivo.</li>
+                  <li style="margin-bottom: 0.25rem;">Se usarem desculpas emocionais, confirme a palavra-código familiar.</li>
+                </ul>
+              </div>
+              <button class="btn btn-primary" onclick="finishQuiz()">Ver meu cartão impresso</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // GLOBAL STATE
+    let currentConfig = {
+      codeword: '',
+      security_question: '',
+      security_answer: '',
+      print_codeword: false,
+      contacts: []
+    };
+
+    // Initialize application
+    window.addEventListener('DOMContentLoaded', () => {
+      loadConfigFromStorage();
+      fillFormFields();
+      updateCardPreview();
+      checkTrainingReminder();
+
+      if (!currentConfig.codeword && currentConfig.contacts.length === 0) {
+        switchTab('screen-protocol');
+      }
+    });
+
+    // Mostra lembrete gentil se nunca treinou (mas já configurou) ou se passou >= 7 dias
+    function checkTrainingReminder() {
+      const reminder = document.getElementById('training-reminder');
+      const text = document.getElementById('training-reminder-text');
+      if (!reminder || !text) return;
+
+      // Só faz sentido lembrar quem já configurou o protocolo
+      const jaConfigurou = currentConfig.codeword || currentConfig.contacts.length > 0;
+      if (!jaConfigurou) { reminder.style.display = 'none'; return; }
+
+      let stats = { count: 0, last: null };
+      try {
+        const saved = localStorage.getItem('escudo_familia_training');
+        if (saved) stats = JSON.parse(saved);
+      } catch (e) {}
+
+      if (!stats.last) {
+        text.innerText = 'Você ainda não treinou o reflexo anti-golpe. Bastam 2 minutos para começar a fixar o hábito.';
+        reminder.style.display = 'block';
+        return;
+      }
+
+      const dias = Math.floor((Date.now() - new Date(stats.last).getTime()) / (1000 * 60 * 60 * 24));
+      if (dias >= 7) {
+        text.innerText = `Faz ${dias} dias que você não treina o reflexo anti-golpe. Que tal revisar em 2 minutos?`;
+        reminder.style.display = 'block';
+      } else {
+        reminder.style.display = 'none';
+      }
+    }
+
+    // NAVIGATION TABS
+    function switchTab(screenId) {
+      // Hide all screens
+      document.querySelectorAll('.app-screen').forEach(screen => {
+        screen.classList.remove('active');
+      });
+      // Show target screen
+      document.getElementById(screenId).classList.add('active');
+
+      // Update tabs active state
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      
+      if (screenId === 'screen-protocol') document.getElementById('tab-protocol').classList.add('active');
+      if (screenId === 'screen-card') {
+        document.getElementById('tab-card').classList.add('active');
+        updateCardPreview(); // Ensure the latest data is shown
+      }
+      if (screenId === 'screen-train') document.getElementById('tab-train').classList.add('active');
+    }
+
+    // LOCAL STORAGE LÓGICA
+    function loadConfigFromStorage() {
+      try {
+        const saved = localStorage.getItem('escudo_familia_config');
+        if (saved) {
+          currentConfig = JSON.parse(saved);
+        }
+      } catch (e) {
+        console.error('Erro ao ler do localStorage:', e);
+      }
+    }
+
+    function saveProtocol() {
+      // Collect input values
+      currentConfig.codeword = document.getElementById('input-codeword').value.trim();
+      currentConfig.security_question = document.getElementById('input-question').value.trim();
+      currentConfig.security_answer = document.getElementById('input-answer').value.trim();
+      currentConfig.print_codeword = document.getElementById('check-print-codeword').checked;
+      
+      currentConfig.contacts = [];
+      for (let i = 1; i <= 3; i++) {
+        const name = document.getElementById(`contact-name-${i}`).value.trim();
+        const phone = document.getElementById(`contact-phone-${i}`).value.trim();
+        if (name || phone) {
+          currentConfig.contacts.push({ name, phone });
+        }
+      }
+
+      try {
+        localStorage.setItem('escudo_familia_config', JSON.stringify(currentConfig));
+        showToast('save-toast');
+        updateCardPreview();
+        checkTrainingReminder();
+      } catch (e) {
+        alert('Erro ao salvar os dados no aparelho.');
+      }
+    }
+
+    function clearProtocol() {
+      if (confirm('Tem certeza de que deseja apagar permanentemente todas as configurações deste aparelho?')) {
+        try {
+          localStorage.removeItem('escudo_familia_config');
+          localStorage.removeItem('escudo_familia_training');
+          currentConfig = { codeword: '', security_question: '', security_answer: '', print_codeword: false, contacts: [] };
+          fillFormFields();
+          updateCardPreview();
+          showToast('clear-toast');
+          checkTrainingReminder();
+        } catch (e) {
+          console.error(e);
+        }
+      }
+    }
+
+    // Preenche os campos do formulário na tela
+    function fillFormFields() {
+      document.getElementById('input-codeword').value = currentConfig.codeword || '';
+      document.getElementById('input-question').value = currentConfig.security_question || '';
+      document.getElementById('input-answer').value = currentConfig.security_answer || '';
+      
+      for (let i = 1; i <= 3; i++) {
+        const contact = currentConfig.contacts[i - 1];
+        document.getElementById(`contact-name-${i}`).value = contact ? contact.name : '';
+        document.getElementById(`contact-phone-${i}`).value = contact ? contact.phone : '';
+      }
+
+      document.getElementById('check-print-codeword').checked = !!currentConfig.print_codeword;
+    }
+
+    function showToast(id) {
+      const toast = document.getElementById(id);
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 3500);
+    }
+
+    // CARD DYNAMIC RENDERING
+    function updateCardPreview() {
+      const display = document.getElementById('card-codeword-display');
+      const printCodewordChecked = document.getElementById('check-print-codeword').checked;
+
+      // Handle keyword display
+      if (printCodewordChecked) {
+        if (currentConfig.codeword) {
+          display.innerHTML = `Palavra-Código: <strong style="color: var(--primary-color); font-size: 1.2rem;">${currentConfig.codeword}</strong>`;
+        } else {
+          display.innerHTML = `Palavra-Código: <span style="color: var(--danger-color);">[NÃO CONFIGURADA]</span>`;
+        }
+      } else {
+        display.innerHTML = `Palavra-Código: <span style="color: var(--text-muted); font-style: italic;">[OCULTA por segurança]</span>`;
+      }
+
+      // Handle contacts listing
+      const listContainer = document.getElementById('card-contacts-list');
+      listContainer.innerHTML = '';
+
+      if (currentConfig.contacts.length === 0) {
+        listContainer.innerHTML = `<li style="color: var(--danger-color); font-style: italic; text-align: center; padding: 0.5rem 0;">Nenhum contato cadastrado no Protocolo</li>`;
+      } else {
+        currentConfig.contacts.forEach(contact => {
+          const li = document.createElement('li');
+          li.className = 'card-contact-row';
+          li.innerHTML = `
+            <span class="card-contact-name">${contact.name || '[Sem nome]'}</span>
+            <span class="card-contact-phone">${contact.phone || '[Sem telefone]'}</span>
+          `;
+          listContainer.appendChild(li);
+        });
+      }
+    }
+
+    function toggleCodewordVisibility() {
+      currentConfig.print_codeword = document.getElementById('check-print-codeword').checked;
+      try {
+        localStorage.setItem('escudo_familia_config', JSON.stringify(currentConfig));
+      } catch (e) {
+        console.error('Erro ao salvar no localStorage:', e);
+      }
+      updateCardPreview();
+    }
+
+    // Embaralha um array (Fisher-Yates) sem mutar o original
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // CENÁRIOS DO QUIZ (TELA 3)
+    const SCENARIOS = [
+      {
+        question: "Seu neto liga com uma voz muito estranha e rouca. Ele diz que trocou de número pois o celular dele quebrou, e pede R$ 2.000 via Pix para pagar o conserto imediatamente.",
+        context: "LIGAÇÃO TELEFÔNICA - Voz parecida com a dele, tom desesperado.",
+        options: [
+          {
+            text: "Fazer o Pix na hora para acalmá-lo e ajudar o mais rápido possível.",
+            correct: false,
+            feedback: "Golpistas usam urgência e inteligência artificial para clonar vozes de parentes. Nunca aja sob emoção extrema."
+          },
+          {
+            text: "Perguntar a Palavra-Código Secreta da família ou desligar e ligar de volta para o número de confiança cadastrado.",
+            correct: true,
+            feedback: "Correto! Desligar imediatamente é a melhor defesa. Ao ligar de volta para o número original que você já conhece, você descobre se o celular quebrou mesmo ou se é golpe."
+          }
+        ]
+      },
+      {
+        question: "Você recebe uma ligação supostamente da central do seu banco. A atendente diz que sua conta foi invadida e que há um Pix agendado de R$ 5.000. Ela pede que você faça um Pix de mesmo valor para uma 'conta de segurança' provisória para bloquear a invasão.",
+        context: "LIGAÇÃO TELEFÔNICA - Som ambiente de call center, dados pessoais confirmados.",
+        options: [
+          {
+            text: "Fazer a transferência conforme solicitado pela atendente para salvar o seu dinheiro.",
+            correct: false,
+            feedback: "Bancos NUNCA pedem transferências de recursos ou Pix para 'contas seguras' ou contas de terceiros. Isso é golpe da Falsa Central de Segurança."
+          },
+          {
+            text: "Desligar o telefone imediatamente e ir pessoalmente ao banco ou usar o aplicativo oficial ligando no número oficial atrás do seu cartão físico.",
+            correct: true,
+            feedback: "Excelente! Desligar é a regra número 1. Ligue sempre para o número impresso no verso do seu cartão bancário físico, nunca no telefone que a central te informou ou que apareceu no identificador de chamadas."
+          }
+        ]
+      },
+      {
+        question: "Seu filho/parente manda mensagem no WhatsApp pedindo um Pix rápido de R$ 950 para pagar um fornecedor, alegando que o aplicativo dele está travando e ele precisa pagar agora sob pena de multa.",
+        context: "MENSAGEM DE WHATSAPP - Nova conta de WhatsApp com a foto do seu parente.",
+        options: [
+          {
+            text: "Realizar o Pix imediatamente. Afinal, a foto de perfil é dele e a mensagem é muito urgente.",
+            correct: false,
+            feedback: "Foto de perfil no WhatsApp pode ser facilmente salva por qualquer pessoa na internet. Nunca confie apenas na foto de uma conta nova."
+          },
+          {
+            text: "Fazer uma chamada comum ou de vídeo de volta para o número antigo do seu parente, ou perguntar a Palavra-Código Secreta da família.",
+            correct: true,
+            feedback: "Correto! Se o golpista estiver no controle de um novo número, ele não saberá a palavra-código e se recusará a receber ligações comuns de áudio/vídeo."
+          }
+        ]
+      },
+      {
+        question: "Uma pessoa desconhecida entra em contato dizendo que transferiu um Pix de R$ 400 por engano para a sua chave (que é seu telefone). Ela envia o print do comprovante e implora que você devolva o valor enviando para outra chave Pix.",
+        context: "MENSAGEM / WHATSAPP - Remetente desconhecido com tom humilde.",
+        options: [
+          {
+            text: "Transferir imediatamente os R$ 400 para a chave Pix indicada pela pessoa, para ser honesto.",
+            correct: false,
+            feedback: "Golpistas costumam agendar um Pix ou usar contas invadidas. Se você fizer o Pix de 'devolução', você perde seu próprio dinheiro, e o Pix original deles pode ser cancelado ou contestado (Mecanismo Especial de Devolução - MED)."
+          },
+          {
+            text: "Verificar o saldo real no aplicativo do seu banco (não confiar em prints) e usar a opção 'Devolver Pix' de forma oficial de dentro do próprio extrato bancário.",
+            correct: true,
+            feedback: "Correto! Sempre confira o saldo real no app do banco. Se de fato o dinheiro entrou, utilize unicamente a função nativa 'Devolver' no app do banco, pois ela estorna para a mesma conta de origem sem correr o risco de transferir para laranjas."
+          }
+        ]
+      },
+      {
+        question: "Em um grupo do Telegram/WhatsApp, oferecem uma oportunidade de 'Renda Extra'. Eles dizem que você só precisa curtir vídeos no YouTube e te pagam R$ 10. Depois de pagar, dizem que para liberar tarefas maiores que pagam R$ 200, você precisa fazer um 'depósito de garantia' de R$ 50.",
+        context: "GRUPO DE MENSAGENS - Vários prints de pessoas dizendo que ganharam dinheiro de verdade.",
+        options: [
+          {
+            text: "Fazer o depósito de R$ 50 para liberar as tarefas maiores e obter o lucro rápido.",
+            correct: false,
+            feedback: "Essa é a clássica 'Tarefa do Pix' ou 'Golpe da Renda Extra'. Eles te pagam valores pequenos no início para ganhar sua confiança, e depois que você deposita quantias maiores, eles bloqueiam você e somem."
+          },
+          {
+            text: "Sair do grupo imediatamente e bloquear os contatos que te abordaram. Não enviar nenhum valor.",
+            correct: true,
+            feedback: "Correto! Dinheiro fácil não existe na internet. Ao pedirem qualquer depósito para poder 'trabalhar' ou 'receber', saia do grupo. Bloqueie as contas golpistas."
+          }
+        ]
+      }
+    ];
+
+    let currentScenarioIndex = 0;
+    let sessionScenarios = []; // cópia embaralhada da rodada atual
+
+    function startQuiz() {
+      document.getElementById('quiz-intro').style.display = 'none';
+      document.getElementById('quiz-play').style.display = 'block';
+      document.getElementById('quiz-result').style.display = 'none';
+      currentScenarioIndex = 0;
+      // Embaralha a ordem dos cenários E, dentro de cada um, a ordem das opções.
+      // O objeto {text, correct, feedback} viaja inteiro — 'correct' nunca se perde.
+      sessionScenarios = shuffle(SCENARIOS).map(sc => ({
+        ...sc,
+        options: shuffle(sc.options)
+      }));
+      showScenario();
+    }
+
+    function showScenario() {
+      const scenario = sessionScenarios[currentScenarioIndex];
+      document.getElementById('quiz-progress').innerText = `Cenário ${currentScenarioIndex + 1} de ${sessionScenarios.length}`;
+      document.getElementById('quiz-question').innerText = scenario.question;
+      document.getElementById('quiz-context').innerText = scenario.context;
+      
+      const optionsContainer = document.getElementById('quiz-options');
+      optionsContainer.innerHTML = '';
+      
+      document.getElementById('quiz-feedback').style.display = 'none';
+
+      scenario.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option-btn';
+        btn.innerText = opt.text;
+        btn.onclick = () => selectOption(idx);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectOption(optionIdx) {
+      const scenario = sessionScenarios[currentScenarioIndex];
+      const selectedOption = scenario.options[optionIdx];
+      
+      // Disable options buttons
+      const buttons = document.querySelectorAll('.quiz-option-btn');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (scenario.options[idx].correct) {
+          btn.classList.add('correct');
+        } else if (idx === optionIdx) {
+          btn.classList.add('incorrect');
+        }
+      });
+
+      // Show feedback
+      const feedbackBox = document.getElementById('quiz-feedback');
+      const feedbackTitle = document.getElementById('quiz-feedback-title');
+      const feedbackText = document.getElementById('quiz-feedback-text');
+
+      feedbackBox.className = 'quiz-feedback-box ' + (selectedOption.correct ? 'correct-fb' : 'incorrect-fb');
+      feedbackTitle.innerText = selectedOption.correct ? 'Excelente decisão!' : 'Cuidado!';
+      feedbackText.innerText = selectedOption.feedback;
+      feedbackBox.style.display = 'block';
+    }
+
+    function nextScenario() {
+      currentScenarioIndex++;
+      if (currentScenarioIndex < sessionScenarios.length) {
+        showScenario();
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      document.getElementById('quiz-play').style.display = 'none';
+      document.getElementById('quiz-result').style.display = 'block';
+
+      // Registra treino: data do último + contador total (localStorage próprio, separado do config)
+      let stats = { count: 0, last: null };
+      try {
+        const saved = localStorage.getItem('escudo_familia_training');
+        if (saved) stats = JSON.parse(saved);
+      } catch (e) {}
+      stats.count = (stats.count || 0) + 1;
+      stats.last = new Date().toISOString();
+      try {
+        localStorage.setItem('escudo_familia_training', JSON.stringify(stats));
+      } catch (e) {}
+
+      // Selo calmo de progresso (sem competição, sem pontos)
+      const badge = document.getElementById('training-badge');
+      if (badge) {
+        badge.innerText = stats.count === 1
+          ? 'Este foi o seu primeiro treino. Volte de vez em quando para manter o reflexo afiado.'
+          : `Você já treinou ${stats.count} vezes. Continue assim — repetir é o que fixa o hábito.`;
+      }
+      
+      checkTrainingReminder();
+    }
+
+    function finishQuiz() {
+      switchTab('screen-card');
+    }
+  </script>
+
+  <script>
+    // REGISTER SERVICE WORKER (offline PWA support)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('Service Worker registrado com sucesso:', reg.scope))
+          .catch(err => console.error('Erro ao registrar Service Worker:', err));
+      });
+    }
+  </script>
+</body>
+</html>
