@@ -1,5 +1,9 @@
 # Escudo Família — Protocolo Familiar Anti-Golpe
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-aragaobruno.github.io%2Fescudo--familia-brightgreen?style=for-the-badge&logo=googlechrome)](https://aragaobruno.github.io/escudo-familia/)
+
+**Live Demo:** [https://aragaobruno.github.io/escudo-familia/](https://aragaobruno.github.io/escudo-familia/)
+
 O **Escudo Família** é uma ferramenta de código aberto, simples e focada em privacidade, projetada para ajudar famílias brasileiras a se protegerem contra fraudes financeiras urgentes. O foco principal é combater golpes ao vivo por telefone e mensagens, como o golpe da clonagem de voz e pedidos urgentes de Pix usando falsos novos números de parentes.
 
 ## O Problema
